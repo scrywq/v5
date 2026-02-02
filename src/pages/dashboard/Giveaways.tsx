@@ -325,14 +325,14 @@ export default function GiveawaysPage() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="animate-fade-up">
         <h1 className="text-2xl font-semibold tracking-tight">Sorteios</h1>
         <p className="text-muted-foreground text-sm mt-1">
           Crie e gerencie sorteios para seu servidor
         </p>
       </div>
 
-      <GlassCard className="p-5" hover={false}>
+      <GlassCard className="p-6" hover={false}>
         <SectionHeader
           title="Sorteios"
           description={`${giveawaysList.length} sorteios configurados`}
@@ -354,17 +354,20 @@ export default function GiveawaysPage() {
           }
         />
 
-        {error && <p className="text-xs text-red-400 mb-3">{error}</p>}
+        {error && <p className="text-xs text-red-400 mb-3 animate-fade-up">{error}</p>}
 
         {loading ? (
-          <p className="text-sm text-muted-foreground">Carregando sorteios...</p>
+          <p className="text-sm text-muted-foreground animate-pulse">Carregando sorteios...</p>
         ) : (
-          <div className="grid lg:grid-cols-[320px_1fr] gap-6">
+          <div className="grid lg:grid-cols-[300px_1fr] gap-6">
             <div className="space-y-3">
               {giveawaysList.length === 0 && (
-                <div className="text-sm text-muted-foreground">Nenhum sorteio criado.</div>
+                <div className="text-sm text-muted-foreground text-center py-8 animate-fade-up">
+                  <Gift className="w-8 h-8 mx-auto mb-3 opacity-30" />
+                  Nenhum sorteio criado
+                </div>
               )}
-              {giveawaysList.map((item) => (
+              {giveawaysList.map((item, idx) => (
                 <div
                   key={item.id}
                   role="button"
@@ -376,16 +379,22 @@ export default function GiveawaysPage() {
                       setSelectedId(item.id);
                     }
                   }}
-                  className={`w-full text-left p-3 rounded-xl border transition-colors ${
-                    selectedId === item.id ? "border-white/20 bg-white/5" : "border-white/5 bg-white/[0.02]"
+                  className={`w-full text-left p-4 rounded-xl border transition-all duration-300 cursor-pointer animate-fade-up ${
+                    selectedId === item.id
+                      ? "border-white/30 bg-white/8 shadow-lg shadow-white/5"
+                      : "border-white/10 bg-white/3 hover:bg-white/5 hover:border-white/15"
                   }`}
+                  style={{ animationDelay: `${idx * 0.05}s` }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-medium">{item.data.name}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {item.data.mode === "falso" ? "Sorteio falso" : "Sorteio real"}
-                      </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate">{item.data.name}</p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <div className={`w-2 h-2 rounded-full ${item.data.mode === "falso" ? "bg-orange-500/60" : "bg-emerald-500/60"}`} />
+                        <p className="text-xs text-muted-foreground">
+                          {item.data.mode === "falso" ? "Sorteio falso" : "Sorteio real"}
+                        </p>
+                      </div>
                     </div>
                     <button
                       type="button"
@@ -393,7 +402,7 @@ export default function GiveawaysPage() {
                         event.stopPropagation();
                         handleDelete(item.id);
                       }}
-                      className="text-destructive"
+                      className="text-destructive opacity-60 hover:opacity-100 transition-opacity p-1"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -403,22 +412,22 @@ export default function GiveawaysPage() {
             </div>
 
             {selectedGiveaway ? (
-              <div className="space-y-4">
+              <div className="space-y-4 animate-fade-up">
                 <Tabs defaultValue="general" className="space-y-4">
-                  <TabsList className="bg-white/[0.03] border border-white/5 p-1 rounded-xl flex-wrap">
-                    <TabsTrigger value="general" className="rounded-lg data-[state=active]:bg-white/10">
+                  <TabsList className="bg-white/[0.02] border border-white/8 p-1 rounded-xl flex-wrap gap-1">
+                    <TabsTrigger value="general" className="rounded-lg data-[state=active]:bg-white/15 data-[state=active]:shadow-lg data-[state=active]:shadow-white/5 transition-all duration-300">
                       <Settings className="w-4 h-4 mr-2" />
                       Geral
                     </TabsTrigger>
-                    <TabsTrigger value="message" className="rounded-lg data-[state=active]:bg-white/10">
+                    <TabsTrigger value="message" className="rounded-lg data-[state=active]:bg-white/15 data-[state=active]:shadow-lg data-[state=active]:shadow-white/5 transition-all duration-300">
                       <FileText className="w-4 h-4 mr-2" />
                       Mensagem
                     </TabsTrigger>
-                    <TabsTrigger value="tasks" className="rounded-lg data-[state=active]:bg-white/10">
+                    <TabsTrigger value="tasks" className="rounded-lg data-[state=active]:bg-white/15 data-[state=active]:shadow-lg data-[state=active]:shadow-white/5 transition-all duration-300">
                       <Gift className="w-4 h-4 mr-2" />
                       Tarefas
                     </TabsTrigger>
-                    <TabsTrigger value="preferences" className="rounded-lg data-[state=active]:bg-white/10">
+                    <TabsTrigger value="preferences" className="rounded-lg data-[state=active]:bg-white/15 data-[state=active]:shadow-lg data-[state=active]:shadow-white/5 transition-all duration-300">
                       <Users className="w-4 h-4 mr-2" />
                       Preferências
                     </TabsTrigger>
@@ -735,7 +744,7 @@ export default function GiveawaysPage() {
                         <p className="text-sm text-muted-foreground">Nenhuma tarefa criada.</p>
                       )}
                       {(selectedGiveaway.tasks || []).map((task: any, index: number) => (
-                        <div key={task.id} className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-3">
+                        <div key={task.id} className="p-4 rounded-xl border border-white/10 bg-white/5 space-y-3 animate-fade-up transition-all hover:border-white/15 hover:bg-white/7" style={{ animationDelay: `${index * 0.05}s` }}>
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <GlassInput
                             value={task.name || ""}
@@ -898,13 +907,13 @@ export default function GiveawaysPage() {
                   <TabsContent value="preferences">
                     <div className="space-y-6">
                       <div>
-                        <p className="text-sm font-medium mb-2">Requisitos</p>
+                        <p className="text-sm font-medium mb-3">Requisitos</p>
                         <div className="space-y-3">
-                          {Object.entries(REQUIREMENTS_CONFIG).map(([key, config]) => {
+                          {Object.entries(REQUIREMENTS_CONFIG).map(([key, config], idx) => {
                             const req = selectedGiveaway.requirements?.[key] || {};
                             const enabled = !!req.enabled;
                             return (
-                              <div key={key} className="p-3 rounded-lg border border-white/10 bg-white/5 space-y-2">
+                              <div key={key} className="p-3 rounded-lg border border-white/10 bg-white/5 space-y-2 animate-fade-up transition-all hover:border-white/15 hover:bg-white/7" style={{ animationDelay: `${idx * 0.03}s` }}>
                                 <div className="flex items-center justify-between">
                                   <div>
                                     <p className="text-sm font-medium">{config.label}</p>
@@ -1209,37 +1218,49 @@ export default function GiveawaysPage() {
                 </Tabs>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">Selecione um sorteio para configurar.</p>
+              <div className="flex items-center justify-center py-16 animate-fade-up">
+                <div className="text-center">
+                  <Gift className="w-12 h-12 mx-auto mb-4 opacity-30" />
+                  <p className="text-sm text-muted-foreground">Selecione um sorteio para configurar</p>
+                </div>
+              </div>
             )}
           </div>
         )}
       </GlassCard>
 
       <Modal isOpen={showCreateModal} onClose={() => setShowCreateModal(false)} title="Novo Sorteio">
-        <div className="space-y-4">
-          <GlassInput
-            placeholder="Nome do sorteio"
-            value={createDraft.name}
-            onChange={(event) => setCreateDraft((prev) => ({ ...prev, name: event.target.value }))}
-          />
-          <GlassSelect
-            value={createDraft.mode}
-            onValueChange={(value) => setCreateDraft((prev) => ({ ...prev, mode: value as "real" | "falso" }))}
-          >
-            <GlassSelectTrigger className="px-3 py-2 text-sm rounded-lg bg-white/5 border border-white/10 outline-none">
-              <GlassSelectValue />
-            </GlassSelectTrigger>
-            <GlassSelectContent>
-              <GlassSelectItem value="real">Sorteio Real</GlassSelectItem>
-              <GlassSelectItem value="falso">Sorteio Falso</GlassSelectItem>
-            </GlassSelectContent>
-          </GlassSelect>
-          <div className="flex justify-end gap-2">
+        <div className="space-y-4 animate-fade-up">
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-muted-foreground">Nome do sorteio</label>
+            <GlassInput
+              placeholder="Digite o nome do sorteio"
+              value={createDraft.name}
+              onChange={(event) => setCreateDraft((prev) => ({ ...prev, name: event.target.value }))}
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-muted-foreground">Tipo de sorteio</label>
+            <GlassSelect
+              value={createDraft.mode}
+              onValueChange={(value) => setCreateDraft((prev) => ({ ...prev, mode: value as "real" | "falso" }))}
+            >
+              <GlassSelectTrigger className="px-3 py-2 text-sm rounded-lg bg-white/5 border border-white/10 outline-none">
+                <GlassSelectValue />
+              </GlassSelectTrigger>
+              <GlassSelectContent>
+                <GlassSelectItem value="real">Sorteio Real</GlassSelectItem>
+                <GlassSelectItem value="falso">Sorteio Falso</GlassSelectItem>
+              </GlassSelectContent>
+            </GlassSelect>
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
             <GlassButton variant="ghost" onClick={() => setShowCreateModal(false)}>
               Cancelar
             </GlassButton>
             <GlassButton variant="primary" onClick={handleCreate}>
-              Criar
+              <Gift className="w-4 h-4 mr-2" />
+              Criar sorteio
             </GlassButton>
           </div>
         </div>
